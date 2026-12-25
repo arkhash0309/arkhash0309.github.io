@@ -20,7 +20,7 @@ Pushing to `main` publishes to GitHub Pages.
 
 | What | Where |
 | --- | --- |
-| Jobs, degree, tools, certificates, links | `src/data/site.ts` |
+| Jobs, degree, certifications, tools, links | `src/data/site.ts` |
 | Case studies, work in progress, other projects | `src/data/projects.ts` |
 | Résumé | Add `public/resume.pdf`; the button appears on the next build |
 | Colours, type, layout | `src/styles/main.css` |

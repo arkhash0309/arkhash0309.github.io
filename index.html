@@ -9,8 +9,8 @@
     <!--robots-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/data/map.bin" as="fetch" crossorigin />
-    <meta name="theme-color" content="#1b0f1e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f0f6" media="(prefers-color-scheme: light)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1b0f1e" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="__TITLE__" />
     <meta property="og:description" content="__DESCRIPTION__" />
@@ -18,6 +18,7 @@
     <meta property="og:image" content="https://arkhash0309.github.io/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="I build AI that shows its evidence. A map of 7,069 coloured points beside the name Aadhavan Arkhash." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -27,6 +28,7 @@
         "url": "https://arkhash0309.github.io/",
         "jobTitle": "Software Engineer, Generative AI",
         "worksFor": { "@type": "Organization", "name": "AI3X" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Robert Gordon University" },
         "sameAs": [
           "https://github.com/arkhash0309",
           "https://www.linkedin.com/in/aadhavan-saravanakumar-880647263/",
@@ -41,6 +43,7 @@
         try { t = localStorage.getItem('arkhash-theme'); } catch (e) {}
         if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
+        if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#f5f0f6';
       })();
     </script>
   </head>

@@ -6,6 +6,7 @@ function toggleTheme() {
   const root = document.documentElement;
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#1b0f1e' : '#f5f0f6');
   try {
     localStorage.setItem('arkhash-theme', next);
   } catch {

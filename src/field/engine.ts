@@ -99,7 +99,9 @@ export class PointField {
   private search = 0;
   private searchTarget = 0;
   private raf = 0;
+  private last = 0;
   private visible = true;
+  private dirty = true;
   private dpr = 1;
   private w = 0;
   private h = 0;
@@ -228,13 +230,19 @@ export class PointField {
     return !!this.to && (this.to.f[0] !== 0 || (this.mix < 1 && !!this.from && this.from.f[0] !== 0));
   }
 
-  private kick() {
+  /** `dirty` marks a change that must be drawn on the next frame. */
+  private kick(dirty = true) {
+    if (dirty) this.dirty = true;
     if (!this.raf) this.raf = requestAnimationFrame(this.frame);
   }
 
   private frame = (now: number) => {
     this.raf = 0;
     if (!this.visible || !this.to || !this.w) return;
+    // Ambient movement is slow, so about 30 frames a second is plenty and saves battery.
+    if (this.mix >= 1 && this.search === this.searchTarget && !this.dirty && now - this.last < 30) return this.kick(false);
+    this.last = now;
+    this.dirty = false;
     if (this.mix < 1) this.mix = Math.min(1, (now - this.start) / DURATION);
     if (this.search !== this.searchTarget) {
       const d = this.searchTarget - this.search;
@@ -242,7 +250,7 @@ export class PointField {
     }
     this.draw(now);
     const busy = this.mix < 1 || this.search !== this.searchTarget;
-    if (busy || (!this.still && (this.drift > 0 || this.flowing()))) this.kick();
+    if (busy || (!this.still && (this.drift > 0 || this.flowing()))) this.kick(false);
   };
 
   private draw(now: number) {

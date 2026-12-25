@@ -22,6 +22,14 @@ for (const url of routes) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, page(url));
 }
+// Projects that had their own page on the previous site now live in the list on the home page.
+for (const old of ['smog-sentry', 'marketwiz', 'textnet', 'assistnet', 'twitter-pipeline', 'invest-edge']) {
+  mkdirSync(join('dist/projects', old), { recursive: true });
+  writeFileSync(
+    join('dist/projects', old, 'index.html'),
+    `<!doctype html><html lang="en"><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#more"><link rel="canonical" href="${SITE_URL}/"><a href="/#more">This project moved to the home page</a></html>`
+  );
+}
 writeFileSync('dist/404.html', page('/404', false));
 writeFileSync(
   'dist/sitemap.xml',

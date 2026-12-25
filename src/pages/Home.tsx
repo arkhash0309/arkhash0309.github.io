@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FieldStage } from '../field/FieldStage';
 import type { FormationId } from '../field/formations';
+import { isStacked } from '../field/layout';
 import { PaperSearch } from '../components/PaperSearch';
 import { Arrow, Out } from '../components/Icons';
 import { inProgress, moreProjects, projects } from '../data/projects';
@@ -18,7 +19,7 @@ function Story() {
     let raf = 0;
     const read = () => {
       raf = 0;
-      const line = window.innerHeight * (window.innerWidth < 860 ? 0.8 : 0.58);
+      const line = window.innerHeight * (isStacked(window.innerWidth, window.innerHeight) ? 0.8 : 0.58);
       let now = 0;
       steps.current.forEach((el, i) => {
         if (el && el.getBoundingClientRect().top < line) now = i;
@@ -138,7 +139,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section id="certifications">
+        <div className="wrap split">
+          <h2>Certifications</h2>
+          <ul className="ledger">
+            {certifications.map((c) => {
+              const row = (
+                <>
+                  <b>{c.title}</b>
+                  <span>{c.date ? `${c.issuer}, ${c.date}` : c.issuer}</span>
+                </>
+              );
+              return (
+                <li key={c.title}>
+                  {c.url ? <a href={c.url} target="_blank" rel="noreferrer noopener">{row}<Out /></a> : <div>{row}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section id="more">
         <div className="wrap split">
           <h2>More projects</h2>
           <ul className="ledger">
@@ -164,7 +186,7 @@ export default function Home() {
 
       <section>
         <div className="wrap split">
-          <h2>Tools and training</h2>
+          <h2>Tools</h2>
           <dl className="tools">
             {tools.map(([k, v]) => (
               <div key={k}>
@@ -172,14 +194,6 @@ export default function Home() {
                 <dd>{v}</dd>
               </div>
             ))}
-            <div>
-              <dt>Certificates</dt>
-              <dd>
-                {certifications.map(([t, by]) => (
-                  <span key={t} className="cert">{t}, {by}</span>
-                ))}
-              </dd>
-            </div>
           </dl>
         </div>
       </section>

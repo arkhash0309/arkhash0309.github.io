@@ -49,11 +49,12 @@ export const degree = {
   before: 'Cambridge International A Levels (mathematics) and O Levels at Lyceum International School, Nugegoda.',
 };
 
-export const certifications = [
-  ['Generative AI with Large Language Models', 'Amazon Web Services'],
-  ['Generative AI and ESG', 'Rutgers University'],
-  ['Career Essentials in Generative AI', 'Microsoft'],
-] as const;
+/** `date` and `url` (the credential page) are optional; the row becomes a link when `url` is set. */
+export const certifications: { title: string; issuer: string; date?: string; url?: string }[] = [
+  { title: 'Generative AI with Large Language Models', issuer: 'Amazon Web Services' },
+  { title: 'Generative AI and ESG', issuer: 'Rutgers University' },
+  { title: 'Career Essentials in Generative AI', issuer: 'Microsoft' },
+];
 
 export const tools: [string, string][] = [
   ['Generative AI', 'Agents and MCP, retrieval (FAISS, BM25, reranking), fine-tuning with LoRA, SFT and DPO, LangChain, Hugging Face, Ollama'],

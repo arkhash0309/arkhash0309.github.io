@@ -3,15 +3,14 @@ import { PointField, type FieldTheme, type Frame } from './engine';
 import { BARS, MODELS, build, candidateXY, candidates, square, usesSquare, type FormationId } from './formations';
 import { benchmark } from '../data/benchmark';
 import { FieldLabels } from './labels';
+import { isStacked } from './layout';
 import { loadPapers, useMap } from './usePapers';
 
 export type Layout = 'hero' | 'work' | 'banner';
 
-const MOBILE = 860;
-
 /** `copyEnd` is where the hero text stops, so the mobile map can start below it. */
 function frameFor(layout: Layout, id: FormationId, W: number, H: number, copyEnd: number): Frame {
-  const small = W < MOBILE;
+  const small = isStacked(window.innerWidth, window.innerHeight);
   const gut = Math.max(Math.min(Math.max(20, W * 0.04), 64), (W - 1500) / 2); // --gut in main.css
   const axis = id === 'evolution' && small ? 24 : 0; // room for y-axis numbers
   if (layout === 'hero') {
@@ -29,9 +28,11 @@ function frameFor(layout: Layout, id: FormationId, W: number, H: number, copyEnd
     const w = id === 'guardian' ? Math.min(full, h * 1.6) : full; // keeps the scene in proportion
     return { x: (W - w) / 2 + axis, y: pad, w: w - axis, h };
   }
-  if (small) return { x: 20 + axis, y: 84, w: W - 40 - axis, h: H * 0.42 };
+  const caption = id === 'evolution' ? 90 : 54; // legend and note under the chart
+  if (small) return { x: 20 + axis, y: 102, w: W - 40 - axis, h: Math.min(H * 0.4, H * 0.62 - 102 - caption) };
   const sq = usesSquare(id);
-  return { x: W * 0.47, y: H * (sq ? 0.12 : 0.2), w: Math.min(W * 0.53 - gut, 860), h: H * (sq ? 0.76 : 0.6) };
+  const y = Math.max(H * (sq ? 0.12 : 0.2), sq ? 64 : 100);
+  return { x: W * 0.47, y, w: Math.min(W * 0.53 - gut, 860), h: Math.min(H * (sq ? 0.76 : 0.6), H - y - caption) };
 }
 
 function readTheme(): FieldTheme {
@@ -103,7 +104,7 @@ export function FieldStage({
     let h = 0;
     const ro = new ResizeObserver(() => {
       // Mobile browsers change the height as the address bar hides; ignore that.
-      if (el.clientWidth === w && Math.abs(el.clientHeight - h) < 90 && w < MOBILE) return;
+      if (el.clientWidth === w && Math.abs(el.clientHeight - h) < 90 && isStacked(w, h)) return;
       w = el.clientWidth;
       h = el.clientHeight;
       f.resize(w, h);
