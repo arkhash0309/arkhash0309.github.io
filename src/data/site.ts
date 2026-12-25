@@ -3,7 +3,7 @@ export const NAME = 'Aadhavan Arkhash Saravanakumar';
 export const EMAIL = 'arkhash.0309@gmail.com';
 export const LINKS = {
   github: 'https://github.com/arkhash0309',
-  linkedin: 'https://www.linkedin.com/in/aadhavan-saravanakumar/',
+  linkedin: 'https://www.linkedin.com/in/aadhavan-saravanakumar-880647263/',
   medium: 'https://medium.com/@arkhash.20221213',
 };
 
