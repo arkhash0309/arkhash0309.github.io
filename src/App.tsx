@@ -1,34 +1,35 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { Navigation } from '@/components/layout/Navigation';
-import { Footer } from '@/components/layout/Footer';
-import { PageTransition } from '@/components/layout/PageTransition';
-import { CustomCursor } from '@/components/ui/CustomCursor';
-import { LoadingScreen } from '@/components/ui/LoadingScreen';
-import Home from '@/routes/Home';
-import NotFound from '@/routes/NotFound';
+import { useEffect, useRef } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { Footer, Nav } from './components/Chrome';
+import Home from './pages/Home';
+import CaseStudy from './pages/CaseStudy';
+import NotFound from './pages/NotFound';
+import { metaFor } from './meta';
 
-const ProjectCaseStudy = lazy(() => import('@/routes/ProjectCaseStudy'));
-
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+function RouteEffects() {
+  const { pathname, hash } = useLocation();
+  const first = useRef(true);
+  useEffect(() => {
+    document.title = metaFor(pathname).title;
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else if (!first.current) window.scrollTo({ top: 0, behavior: 'instant' });
+    first.current = false;
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
   return (
-    <BrowserRouter basename={basename}>
-      <LoadingScreen />
-      <CustomCursor />
-      <PageTransition />
-      <Navigation />
-      <main>
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </main>
+    <>
+      <RouteEffects />
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/:slug" element={<CaseStudy />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Footer />
-    </BrowserRouter>
+    </>
   );
 }

@@ -1,9 +1,4 @@
 /// <reference types="vite/client" />
 
-interface ImportMetaEnv {
-  readonly VITE_FORMSPREE_ENDPOINT?: string;
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
-}
+/** True when public/resume.pdf exists at build time. */
+declare const __HAS_RESUME__: boolean;

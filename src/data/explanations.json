@@ -1,0 +1,218 @@
+[
+ {
+  "ticker": "GE",
+  "name": "GE Aerospace",
+  "claims": [
+   {
+    "feature": "Industry",
+    "shap": 1.886,
+    "claim": "raised",
+    "text": "As a categorical descriptor, 'Industry: Other' indicates contextual influence on the model's assessment; the positive SHAP value means the model attributes a higher score to this industry category relative to others."
+   },
+   {
+    "feature": "Net Other Investing Changes",
+    "shap": 1.812,
+    "claim": "raised",
+    "text": "The positive SHAP value shows Net Other Investing Changes contributed positively to the predicted ESG score according to the model's internal weighting."
+   },
+   {
+    "feature": "interest_coverage",
+    "shap": 0.881,
+    "claim": "raised",
+    "text": "Interest_coverage has a positive SHAP contribution, meaning the model associates this metric with a higher ESG score in its prediction."
+   },
+   {
+    "feature": "normalized_income_to_ebit",
+    "shap": 0.61,
+    "claim": "raised",
+    "text": "The positive SHAP value indicates normalized_income_to_ebit raised the predicted ESG score in the model's assessment."
+   },
+   {
+    "feature": "Net Business Purchase And Sale",
+    "shap": 0.564,
+    "claim": "raised",
+    "text": "Net Business Purchase And Sale has a positive SHAP contribution, so the model attributes a favorable effect on the ESG score to this feature."
+   },
+   {
+    "feature": "Properties",
+    "shap": -0.549,
+    "claim": "lowered",
+    "text": "Properties carries a negative SHAP value, indicating the model associates this feature with a lower predicted ESG score."
+   },
+   {
+    "feature": "goodwill_to_equity",
+    "shap": -0.537,
+    "claim": "lowered",
+    "text": "Goodwill_to_equity has a negative SHAP contribution, meaning the model links this ratio to a reduced ESG score."
+   },
+   {
+    "feature": "asset_turnover",
+    "shap": 0.523,
+    "claim": "lowered",
+    "text": "Asset_turnover has a positive SHAP value but still lowered the score overall in the model's assessment; this suggests the model treats this metric as a negative contributor despite the positive SHAP."
+   }
+  ]
+ },
+ {
+  "ticker": "MSCI",
+  "name": "MSCI",
+  "claims": [
+   {
+    "feature": "Gross PPE",
+    "shap": -0.972,
+    "claim": "lowered",
+    "text": "The model assigns a negative SHAP value (-0.972) to Gross PPE, indicating it lowered the predicted ESG score; stakeholders should note this feature's negative contribution without assuming direct causality beyond the model's assessment."
+   },
+   {
+    "feature": "Accounts Payable",
+    "shap": 0.694,
+    "claim": "raised",
+    "text": "Accounts Payable has a positive SHAP value (0.694), meaning it raised the predicted ESG score; the model associates this feature with a beneficial influence in the current dataset."
+   },
+   {
+    "feature": "long_term_debt_ratio",
+    "shap": -0.609,
+    "claim": "lowered",
+    "text": "The model attributes a negative contribution (-0.609) to long_term_debt_ratio, so it lowered the predicted ESG score; stakeholders should consider this feature's negative association per the model."
+   },
+   {
+    "feature": "Properties",
+    "shap": -0.57,
+    "claim": "lowered",
+    "text": "Properties has a negative SHAP value (-0.57), indicating it lowered the predicted ESG score; the model links this feature to a negative effect in the current feature set."
+   },
+   {
+    "feature": "operating_cf_to_net_income",
+    "shap": -0.481,
+    "claim": "lowered",
+    "text": "operating_cf_to_net_income carries a negative SHAP value (-0.481), so it lowered the predicted ESG score; the model associates this ratio with a negative contribution."
+   },
+   {
+    "feature": "eps_dilution_effect",
+    "shap": -0.442,
+    "claim": "lowered",
+    "text": "eps_dilution_effect has a negative SHAP value (-0.442), meaning it lowered the predicted ESG score; the model attributes a negative influence to this feature."
+   },
+   {
+    "feature": "free_cf_to_revenue",
+    "shap": -0.419,
+    "claim": "lowered",
+    "text": "free_cf_to_revenue shows a negative SHAP value (-0.419), so it lowered the predicted ESG score; the model links this metric to a negative contribution."
+   },
+   {
+    "feature": "normalized_income_to_ebit",
+    "shap": -0.387,
+    "claim": "lowered",
+    "text": "normalized_income_to_ebit has a negative SHAP value (-0.387), indicating it lowered the predicted ESG score; the model associates this ratio with a negative effect."
+   }
+  ]
+ },
+ {
+  "ticker": "HSY",
+  "name": "Hershey",
+  "claims": [
+   {
+    "feature": "Gross PPE",
+    "shap": -1.077,
+    "claim": "lowered",
+    "text": "The SHAP value for Gross PPE is negative (-1.077), indicating that the model attributes a downward contribution to the ESG score; stakeholders should note this feature's negative influence on the prediction."
+   },
+   {
+    "feature": "asset_turnover",
+    "shap": 0.83,
+    "claim": "raised",
+    "text": "The SHAP value for asset_turnover is positive (0.83), meaning the model associates higher asset_turnover with an upward effect on the ESG score; this feature contributed positively to the prediction."
+   },
+   {
+    "feature": "interest_burden_ratio",
+    "shap": 0.725,
+    "claim": "raised",
+    "text": "The SHAP value for interest_burden_ratio is positive (0.725), so the model treats lower interest_burden_ratio as raising the ESG score; stakeholders can view this as a favorable modeled association."
+   },
+   {
+    "feature": "Net Business Purchase And Sale",
+    "shap": -0.712,
+    "claim": "lowered",
+    "text": "The SHAP value for Net Business Purchase And Sale is negative (-0.712), indicating the model assigns a downward contribution to the ESG score; this feature lowered the prediction."
+   },
+   {
+    "feature": "reinvestment_ratio",
+    "shap": 0.711,
+    "claim": "raised",
+    "text": "The SHAP value for reinvestment_ratio is positive (0.711), meaning the model links higher reinvestment_ratio to an increase in the ESG score; this feature contributed positively to the prediction."
+   },
+   {
+    "feature": "Capital Lease Obligations",
+    "shap": -0.531,
+    "claim": "lowered",
+    "text": "The SHAP value for Capital Lease Obligations is negative (-0.531), so the model attributes a downward effect on the ESG score; stakeholders should consider this feature's negative modeled impact."
+   },
+   {
+    "feature": "cash_to_debt_ratio",
+    "shap": 0.508,
+    "claim": "raised",
+    "text": "The SHAP value for cash_to_debt_ratio is positive (0.508), indicating the model associates lower cash_to_debt_ratio with an upward contribution to the ESG score; this feature raised the prediction."
+   },
+   {
+    "feature": "Properties",
+    "shap": -0.493,
+    "claim": "lowered",
+    "text": "The SHAP value for Properties is negative (-0.493), meaning the model attributes a downward contribution to the ESG score; this feature lowered the prediction."
+   }
+  ]
+ },
+ {
+  "ticker": "AXP",
+  "name": "American Express",
+  "claims": [
+   {
+    "feature": "Capital Lease Obligations",
+    "shap": 3.055,
+    "claim": "raised",
+    "text": "The positive SHAP value indicates Capital Lease Obligations contributed to raising the predicted ESG score; stakeholders should review lease-related disclosures and governance practices associated with this metric."
+   },
+   {
+    "feature": "long_term_debt_ratio",
+    "shap": -0.571,
+    "claim": "lowered",
+    "text": "The negative SHAP value shows long_term_debt_ratio lowered the predicted ESG score; stakeholders should assess debt structure and related financial reporting clarity to address this factor."
+   },
+   {
+    "feature": "Industry",
+    "shap": -0.57,
+    "claim": "lowered",
+    "text": "As a categorical descriptor, Industry='Other' has a negative SHAP contribution indicating contextual industry influences lowered the predicted score; stakeholders should consider industry-specific benchmarks when interpreting this contextual effect."
+   },
+   {
+    "feature": "eps_dilution_effect",
+    "shap": -0.499,
+    "claim": "lowered",
+    "text": "The negative SHAP value means eps_dilution_effect lowered the predicted ESG score; stakeholders should examine share dilution impacts and related equity disclosures for transparency improvements."
+   },
+   {
+    "feature": "Capital Stock",
+    "shap": -0.499,
+    "claim": "lowered",
+    "text": "The negative SHAP value indicates Capital Stock lowered the predicted ESG score; stakeholders should review capital stock composition and related reporting to clarify this component's contribution."
+   },
+   {
+    "feature": "capex_to_operating_cf",
+    "shap": -0.494,
+    "claim": "lowered",
+    "text": "The negative SHAP value shows capex_to_operating_cf lowered the predicted ESG score; stakeholders should evaluate capital expenditures relative to operating cash flow and disclosure practices tied to this ratio."
+   },
+   {
+    "feature": "Properties",
+    "shap": -0.484,
+    "claim": "lowered",
+    "text": "The negative SHAP value indicates Properties lowered the predicted ESG score; stakeholders should assess property-related disclosures and operational reporting linked to this feature."
+   },
+   {
+    "feature": "working_capital_to_assets",
+    "shap": -0.436,
+    "claim": "lowered",
+    "text": "The negative SHAP value means working_capital_to_assets lowered the predicted ESG score; stakeholders should review working capital metrics and asset management disclosures to address this factor."
+   }
+  ]
+ }
+]

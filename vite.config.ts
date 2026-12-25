@@ -1,13 +1,9 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Deployed to https://arkhash0309.github.io (user page) — base is '/'.
+// Served from https://arkhash0309.github.io (a user page), so the base is '/'.
 export default defineConfig({
   plugins: [react()],
-  base: '/',
-  resolve: {
-    alias: {
-      '@': '/src',
-    },
-  },
+  define: { __HAS_RESUME__: existsSync('public/resume.pdf') },
 });

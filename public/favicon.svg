@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0A0B0D"/>
-  <text x="16" y="22" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#00D9FF" text-anchor="middle">A</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b0f1e"/><g fill="#d98a1c"><circle cx="16" cy="6.5" r="2.4"/><circle cx="12.4" cy="13" r="2.4"/><circle cx="19.6" cy="13" r="2.4"/><circle cx="8.8" cy="19.5" r="2.4"/><circle cx="23.2" cy="19.5" r="2.4"/><circle cx="5.4" cy="26" r="2.4"/><circle cx="26.6" cy="26" r="2.4"/></g><circle cx="16" cy="19.5" r="2.4" fill="#e8489b"/></svg>

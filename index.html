@@ -1,35 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="dark" class="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__TITLE__</title>
+    <meta name="description" content="__DESCRIPTION__" />
+    <link rel="canonical" href="__URL__" />
+    <!--robots-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Aadhavan Arkhash Saravanakumar — ML engineer and AI researcher. Selected projects, internship experience, and writing." />
-    <meta property="og:title" content="Aadhavan Arkhash Saravanakumar" />
-    <meta property="og:description" content="ML engineer and AI researcher. Selected projects, internship experience, and writing." />
-    <meta property="og:image" content="/og-image.png" />
+    <link rel="preload" href="/data/map.bin" as="fetch" crossorigin />
+    <meta name="theme-color" content="#1b0f1e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f0f6" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
-    <title>Aadhavan Arkhash Saravanakumar — AI & Data Science</title>
-    <script>
-      // Theme bootstrap (avoids FOUC)
-      (function () {
-        try {
-          var stored = localStorage.getItem('arkhash-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored || (prefersDark ? 'dark' : 'light');
-          document.documentElement.classList.toggle('dark', theme === 'dark');
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {}
-      })();
+    <meta property="og:title" content="__TITLE__" />
+    <meta property="og:description" content="__DESCRIPTION__" />
+    <meta property="og:url" content="__URL__" />
+    <meta property="og:image" content="https://arkhash0309.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aadhavan Arkhash Saravanakumar",
+        "url": "https://arkhash0309.github.io/",
+        "jobTitle": "Software Engineer, Generative AI",
+        "worksFor": { "@type": "Organization", "name": "AI3X" },
+        "sameAs": [
+          "https://github.com/arkhash0309",
+          "https://www.linkedin.com/in/aadhavan-saravanakumar/",
+          "https://medium.com/@arkhash.20221213"
+        ]
+      }
     </script>
-    <!-- SPA GitHub Pages redirect restore -->
-    <script type="text/javascript">
-      (function (l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search.slice(1).split('&').map(function (s) { return s.replace(/~and~/g, '&'); }).join('?');
-          window.history.replaceState(null, '', l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      })(window.location);
+    <script>
+      // Set the theme before first paint.
+      (function () {
+        var t;
+        try { t = localStorage.getItem('arkhash-theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
     </script>
   </head>
   <body>
