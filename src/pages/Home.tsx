@@ -6,9 +6,16 @@ import { isStacked } from '../field/layout';
 import { PaperSearch } from '../components/PaperSearch';
 import { Arrow, Out } from '../components/Icons';
 import { inProgress, moreProjects, projects } from '../data/projects';
-import { EMAIL, LINKS, NAME, certifications, degree, jobs, tools } from '../data/site';
+import { EMAIL, LINKS, NAME, awards, certifications, degree, jobs, tools } from '../data/site';
 
 const stops: FormationId[] = ['map', ...projects.map((p) => p.formation)];
+
+const Resume = () => (
+  <a className="btn quiet" href="/resume.pdf" download="Aadhavan-Arkhash-Saravanakumar-Resume.pdf" aria-label="Download résumé">
+    <span className="dl">Download résumé</span>
+    <span className="dl-short">Résumé</span>
+  </a>
+);
 
 function Story() {
   const [stop, setStop] = useState(0);
@@ -55,7 +62,7 @@ function Story() {
             <p className="actions">
               <a className="btn" href="#work">See the work</a>
               <a className="btn quiet" href={`mailto:${EMAIL}`}>Email me</a>
-              {__HAS_RESUME__ && <a className="btn quiet" href="/resume.pdf">Résumé (PDF)</a>}
+              {__HAS_RESUME__ && <Resume />}
             </p>
           </div>
           <PaperSearch onHits={setHits} />
@@ -147,7 +154,11 @@ export default function Home() {
               const row = (
                 <>
                   <b>{c.title}</b>
-                  <span>{c.date ? `${c.issuer}, ${c.date}` : c.issuer}</span>
+                  <span>
+                    {c.issuer}
+                    {c.date && `, ${c.date}`}
+                    {c.id && <small>Credential ID {c.id}</small>}
+                  </span>
                 </>
               );
               return (
@@ -186,7 +197,7 @@ export default function Home() {
 
       <section>
         <div className="wrap split">
-          <h2>Tools</h2>
+          <h2>Skills</h2>
           <dl className="tools">
             {tools.map(([k, v]) => (
               <div key={k}>
@@ -195,6 +206,22 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section id="awards">
+        <div className="wrap split">
+          <h2>Awards</h2>
+          <ul className="ledger">
+            {awards.map(([title, detail]) => (
+              <li key={title}>
+                <div>
+                  <b>{title}</b>
+                  <span>{detail}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -207,6 +234,7 @@ export default function Home() {
             <a href={LINKS.github} target="_blank" rel="noreferrer noopener">GitHub</a> and{' '}
             <a href={LINKS.medium} target="_blank" rel="noreferrer noopener">Medium</a>.
           </p>
+          {__HAS_RESUME__ && <p className="contact-cv"><Resume /></p>}
         </div>
       </section>
     </main>

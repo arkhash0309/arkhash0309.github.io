@@ -20,9 +20,9 @@ Pushing to `main` publishes to GitHub Pages.
 
 | What | Where |
 | --- | --- |
-| Jobs, degree, certifications, tools, links | `src/data/site.ts` |
+| Jobs, degree, certifications, awards, skills, links | `src/data/site.ts` |
 | Case studies, work in progress, other projects | `src/data/projects.ts` |
-| Résumé | Add `public/resume.pdf`; the button appears on the next build |
+| Résumé | Replace `public/resume.pdf`; remove it to hide the buttons |
 | Colours, type, layout | `src/styles/main.css` |
 | Point formations | `src/field/formations.ts` |
 | Link preview image | `public/og.png` (1200 × 630) |

@@ -18,8 +18,8 @@ function frameFor(layout: Layout, id: FormationId, W: number, H: number, copyEnd
       const s = Math.max(270, Math.min(W * 1.02, H + 8 - copyEnd));
       return { x: (W - s) / 2, y: copyEnd, w: s, h: s };
     }
-    const s = Math.min(H * 0.98, W * 0.555);
-    return { x: W - gut * 0.4 - s, y: (H - s) / 2 + 18, w: s, h: s };
+    const s = Math.min(H * 0.98, W * 0.555, Math.max(H - 48, 280));
+    return { x: W - gut * 0.4 - s, y: Math.max((H - s) / 2 + 18, 46), w: s, h: s };
   }
   if (layout === 'banner') {
     const pad = small ? 20 : 34;

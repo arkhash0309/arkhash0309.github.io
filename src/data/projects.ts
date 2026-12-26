@@ -288,7 +288,7 @@ export const moreProjects: { name: string; body: string; href?: string }[] = [
   { name: 'Auto data analysis agent', body: 'An agent that explores and analyses CSV files', href: 'https://github.com/arkhash0309/Auto-Data-Analysis-Agent' },
   { name: 'Smog-Sentry', body: 'Forecasts formaldehyde levels across Sri Lanka, with a Power BI dashboard', href: 'https://github.com/arkhash0309/Smog-Sentry' },
   { name: 'MarketWiz', body: 'Predicts supermarket sales from weather and economic forecasts', href: 'https://github.com/hammaadrizwan/marketwiz' },
-  { name: 'Invest-Edge', body: 'An investment banking chatbot grounded in retrieved documents', href: 'https://github.com/arkhash0309/Invest-Edge' },
+  { name: 'Invest-Edge', body: 'An investment banking chatbot that uses the ChatGPT API and answers from retrieved documents', href: 'https://github.com/arkhash0309/Invest-Edge' },
   { name: 'Twitter data pipeline', body: 'Airflow jobs that collect and store Twitter data', href: 'https://github.com/arkhash0309/twitter-data-pipeline' },
   { name: 'TextNet', body: 'LSTM language model and classifier trained on Text8' },
   { name: 'ASSISTnet', body: 'Compares classical models, feed-forward networks and RNNs at predicting student performance' },
